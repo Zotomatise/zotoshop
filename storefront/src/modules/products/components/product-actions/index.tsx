@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import StockIndicator from "../stock-indicator"
 import WishlistButton from "@modules/wishlist/components/wishlist-button"
+import CompareButton from "@modules/compare/components/compare-button"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
 
@@ -167,6 +168,8 @@ export default function ProductActions({
         <StockIndicator variant={selectedVariant} />
 
         <WishlistButton productId={product.id} withLabel />
+
+        <CompareButton productId={product.id} />
 
         <Button
           onClick={handleAddToCart}
