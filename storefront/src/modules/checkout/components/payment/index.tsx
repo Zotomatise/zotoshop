@@ -1,8 +1,9 @@
 "use client"
 
 import { RadioGroup } from "@headlessui/react"
-import { isStripeLike, paymentInfoMap } from "@lib/constants"
+import { isManual, isStripeLike, paymentInfoMap } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
+import SimulatedCardForm from "@modules/checkout/components/simulated-card-form"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import { Button, Container, Heading, Text, clx } from "@medusajs/ui"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -100,6 +101,34 @@ const Payment = ({
     }
   }
 
+  // Auto-sélection quand un seul moyen de paiement est disponible (ex. carte simulée)
+  useEffect(() => {
+    if (
+      !selectedPaymentMethod &&
+      availablePaymentMethods?.length === 1 &&
+      !paidByGiftcard
+    ) {
+      setSelectedPaymentMethod(availablePaymentMethods[0].id)
+    }
+  }, [availablePaymentMethods, selectedPaymentMethod, paidByGiftcard])
+
+  // Carte simulée autorisée -> on crée la session de paiement et on passe à la vérification
+  const handleManualAuthorized = async () => {
+    setError(null)
+    try {
+      if (activeSession?.provider_id !== selectedPaymentMethod) {
+        await initiatePaymentSession(cart, {
+          provider_id: selectedPaymentMethod,
+        })
+      }
+      router.push(pathname + "?" + createQueryString("step", "review"), {
+        scroll: false,
+      })
+    } catch (err: any) {
+      setError(err.message)
+    }
+  }
+
   useEffect(() => {
     setError(null)
   }, [isOpen])
@@ -183,21 +212,25 @@ const Payment = ({
             data-testid="payment-method-error-message"
           />
 
-          <Button
-            size="large"
-            className="mt-6"
-            onClick={handleSubmit}
-            isLoading={isLoading}
-            disabled={
-              (isStripeLike(selectedPaymentMethod) && !cardComplete) ||
-              (!selectedPaymentMethod && !paidByGiftcard)
-            }
-            data-testid="submit-payment-button"
-          >
-            {!activeSession && isStripeLike(selectedPaymentMethod)
-              ? "Saisir les détails de la carte"
-              : "Continuer vers la vérification"}
-          </Button>
+          {isManual(selectedPaymentMethod) && !paidByGiftcard ? (
+            <SimulatedCardForm onAuthorized={handleManualAuthorized} />
+          ) : (
+            <Button
+              size="large"
+              className="mt-6"
+              onClick={handleSubmit}
+              isLoading={isLoading}
+              disabled={
+                (isStripeLike(selectedPaymentMethod) && !cardComplete) ||
+                (!selectedPaymentMethod && !paidByGiftcard)
+              }
+              data-testid="submit-payment-button"
+            >
+              {!activeSession && isStripeLike(selectedPaymentMethod)
+                ? "Saisir les détails de la carte"
+                : "Continuer vers la vérification"}
+            </Button>
+          )}
         </div>
 
         <div className={isOpen ? "hidden" : "block"}>
