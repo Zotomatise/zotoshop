@@ -6,6 +6,7 @@ import Help from "@modules/order/components/help"
 import Items from "@modules/order/components/items"
 import OnboardingCta from "@modules/order/components/onboarding-cta"
 import OrderDetails from "@modules/order/components/order-details"
+import OrderStatusTimeline from "@modules/order/components/order-status-timeline"
 import ShippingDetails from "@modules/order/components/shipping-details"
 import PaymentDetails from "@modules/order/components/payment-details"
 import { HttpTypes } from "@medusajs/types"
@@ -37,6 +38,14 @@ export default async function OrderCompletedTemplate({
             <span>Votre commande a été passée avec succès.</span>
           </Heading>
           <OrderDetails order={order} />
+          <div className="my-6 py-6 border-y border-ui-border-base w-full">
+            <Heading level="h2" className="text-xl-regular mb-6">
+              Suivi de commande
+            </Heading>
+            <OrderStatusTimeline
+              fulfillmentStatus={(order as any).fulfillment_status}
+            />
+          </div>
           <Heading level="h2" className="flex flex-row text-3xl-regular">
             Résumé
           </Heading>

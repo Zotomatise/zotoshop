@@ -29,6 +29,55 @@ export const retrieveOrder = async (id: string) => {
     .catch((err) => medusaError(err))
 }
 
+/**
+ * Suivi de commande par identifiant (entrée utilisateur).
+ * Retourne un statut minimal, ou une erreur "introuvable" en cas d'échec.
+ */
+export const trackOrder = async (
+  id: string
+): Promise<
+  | {
+      found: true
+      order: {
+        display_id: number
+        fulfillment_status?: string | null
+        email?: string | null
+      }
+    }
+  | { found: false; error: string }
+> => {
+  const orderId = id.trim()
+  if (!orderId) {
+    return { found: false, error: "Veuillez saisir un numéro de commande." }
+  }
+
+  try {
+    const { order } = await sdk.client.fetch<HttpTypes.StoreOrderResponse>(
+      `/store/orders/${orderId}`,
+      {
+        method: "GET",
+        query: { fields: "id,display_id,email,fulfillment_status" },
+        headers: { ...(await getAuthHeaders()) },
+        cache: "no-store",
+      }
+    )
+
+    return {
+      found: true,
+      order: {
+        display_id: order.display_id,
+        fulfillment_status: (order as any).fulfillment_status,
+        email: order.email,
+      },
+    }
+  } catch (e) {
+    return {
+      found: false,
+      error: "Commande introuvable. Vérifiez votre numéro de commande.",
+    }
+  }
+}
+
 export const listOrders = async (
   limit: number = 10,
   offset: number = 0,
