@@ -8,6 +8,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu"
 import SearchBox from "@modules/layout/components/search-box"
+import WishlistNavLink from "@modules/layout/components/wishlist-nav-link"
 
 export default async function Nav() {
   const [regions, locales, currentLocale] = await Promise.all([
@@ -46,6 +47,7 @@ export default async function Nav() {
               >
                 Guide QA
               </LocalizedClientLink>
+              <WishlistNavLink />
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
                 href="/account"

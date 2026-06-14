@@ -11,6 +11,7 @@ import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import StockIndicator from "../stock-indicator"
+import WishlistButton from "@modules/wishlist/components/wishlist-button"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
 
@@ -164,6 +165,8 @@ export default function ProductActions({
         <ProductPrice product={product} variant={selectedVariant} />
 
         <StockIndicator variant={selectedVariant} />
+
+        <WishlistButton productId={product.id} withLabel />
 
         <Button
           onClick={handleAddToCart}

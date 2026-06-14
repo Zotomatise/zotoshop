@@ -86,6 +86,35 @@ export const listProducts = async ({
 }
 
 /**
+ * Récupère des produits par leurs IDs (pour la wishlist/favoris) avec la région.
+ */
+export const getProductsByIds = async (
+  ids: string[],
+  countryCode: string
+): Promise<{
+  products: HttpTypes.StoreProduct[]
+  region: HttpTypes.StoreRegion | null
+}> => {
+  if (!ids.length) {
+    return { products: [], region: null }
+  }
+
+  const region = await getRegion(countryCode)
+  if (!region) {
+    return { products: [], region: null }
+  }
+
+  const {
+    response: { products },
+  } = await listProducts({
+    queryParams: { id: ids, limit: 100 } as any,
+    countryCode,
+  })
+
+  return { products, region }
+}
+
+/**
  * This will fetch 100 products to the Next.js cache and sort them based on the sortBy parameter.
  * It will then return the paginated products based on the page and limit parameters.
  */
