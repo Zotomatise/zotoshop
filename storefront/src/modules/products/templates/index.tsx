@@ -10,6 +10,8 @@ import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-relat
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 
+import ProductReviews from "@modules/products/components/product-reviews"
+
 import ProductActionsWrapper from "./product-actions-wrapper"
 
 type ProductTemplateProps = {
@@ -57,6 +59,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           </Suspense>
         </div>
       </div>
+      <Suspense fallback={null}>
+        <ProductReviews productId={product.id} />
+      </Suspense>
       <div
         className="content-container my-16 small:my-32"
         data-testid="related-products-container"
