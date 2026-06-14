@@ -10,6 +10,7 @@ import { isEqual } from "lodash"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
+import StockIndicator from "../stock-indicator"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
 
@@ -161,6 +162,8 @@ export default function ProductActions({
         </div>
 
         <ProductPrice product={product} variant={selectedVariant} />
+
+        <StockIndicator variant={selectedVariant} />
 
         <Button
           onClick={handleAddToCart}
