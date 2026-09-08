@@ -12,6 +12,8 @@ import LineItemUnitPrice from "@modules/common/components/line-item-unit-price"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Spinner from "@modules/common/icons/spinner"
 import Thumbnail from "@modules/products/components/thumbnail"
+import Modal from "@modules/common/components/modal"
+import useToggleState from "@lib/hooks/use-toggle-state"
 import { useState } from "react"
 
 type ItemProps = {
@@ -23,6 +25,7 @@ type ItemProps = {
 const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
   const [updating, setUpdating] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const { state: quantityModalOpen, open: openQuantityModal, close: closeQuantityModal } = useToggleState(false)
 
   const changeQuantity = async (quantity: number) => {
     setError(null)
@@ -76,31 +79,53 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         <Table.Cell>
           <div className="flex gap-2 items-center w-28">
             <DeleteButton id={item.id} data-testid="product-delete-button" />
-            <CartItemSelect
-              value={item.quantity}
-              onChange={(value) => changeQuantity(parseInt(value.target.value))}
-              className="w-14 h-10 p-4"
-              data-testid="product-select-button"
+            <button
+              type="button"
+              onClick={openQuantityModal}
+              className="txt-compact-small underline"
+              data-testid="edit-quantity-button"
             >
-              {/* TODO: Update this with the v2 way of managing inventory */}
-              {Array.from(
-                {
-                  length: Math.min(maxQuantity, 10),
-                },
-                (_, i) => (
-                  <option value={i + 1} key={i}>
-                    {i + 1}
-                  </option>
-                )
-              )}
-
-              <option value={1} key={1}>
-                1
-              </option>
-            </CartItemSelect>
+              Qté: {item.quantity}
+            </button>
             {updating && <Spinner />}
           </div>
           <ErrorMessage error={error} data-testid="product-error-message" />
+
+          <Modal
+            isOpen={quantityModalOpen}
+            close={closeQuantityModal}
+            size="small"
+            data-testid="edit-quantity-modal"
+          >
+            <Modal.Title>Modifier la quantité</Modal.Title>
+            <Modal.Body>
+              <CartItemSelect
+                value={item.quantity}
+                onChange={(value) => {
+                  changeQuantity(parseInt(value.target.value))
+                  closeQuantityModal()
+                }}
+                className="w-14 h-10 p-4"
+                data-testid="product-select-button"
+              >
+                {/* TODO: Update this with the v2 way of managing inventory */}
+                {Array.from(
+                  {
+                    length: Math.min(maxQuantity, 10),
+                  },
+                  (_, i) => (
+                    <option value={i + 1} key={i}>
+                      {i + 1}
+                    </option>
+                  )
+                )}
+
+                <option value={1} key={1}>
+                  1
+                </option>
+              </CartItemSelect>
+            </Modal.Body>
+          </Modal>
         </Table.Cell>
       )}
 

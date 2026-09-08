@@ -41,6 +41,7 @@ export default function ProductActions({
 
   const [options, setOptions] = useState<Record<string, string | undefined>>({})
   const [isAdding, setIsAdding] = useState(false)
+  const [justAdded, setJustAdded] = useState(false)
   const countryCode = useParams().countryCode as string
 
   // If there is only 1 variant, preselect the options
@@ -136,6 +137,33 @@ export default function ProductActions({
     })
 
     setIsAdding(false)
+    setJustAdded(true)
+  }
+
+  if (justAdded) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-y-4 py-10 text-center">
+        <p className="text-large-semi" data-testid="add-to-cart-confirmation">
+          Produit ajouté !
+        </p>
+        <div className="flex gap-x-3">
+          <Button
+            variant="secondary"
+            onClick={() => setJustAdded(false)}
+            data-testid="continue-shopping-button"
+          >
+            Continuer mes achats
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => router.push(`/${countryCode}/cart`)}
+            data-testid="view-cart-button"
+          >
+            Voir le panier
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   return (

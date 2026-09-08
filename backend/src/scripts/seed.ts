@@ -658,6 +658,21 @@ export default async function seedDemoData({ container }: ExecArgs) {
           ],
           sales_channels: [{ id: defaultSalesChannel[0].id }],
         },
+        // ─── PRODUIT DE TEST QA — rupture de stock ───
+        {
+          title: "Cable ZotoLink Rupture Test",
+          category_ids: [getCatId("Accessoires")],
+          description: "Produit de test QA uniquement — stock a zero pour valider l'affichage de rupture de stock.",
+          handle: "cable-rupture-test",
+          weight: 40,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          options: [{ title: "Longueur", values: ["1m"] }],
+          variants: [
+            { title: "1m", sku: "ZCABLE-RUPTURE-1M", options: { Longueur: "1m" }, prices: [{ amount: 10, currency_code: "eur" }] },
+          ],
+          sales_channels: [{ id: defaultSalesChannel[0].id }],
+        },
       ].map((p) => {
         // Vraies photos tech (Unsplash) par produit, pour thumbnail + galerie.
         const PHOTOS: Record<string, string> = {
@@ -685,6 +700,16 @@ export default async function seedDemoData({ container }: ExecArgs) {
 
   logger.info("Seeding inventory levels.");
 
+  // Récupérer les inventory items du produit de test QA (rupture de stock)
+  const { data: ruptureVariants } = await query.graph({
+    entity: "product_variant",
+    fields: ["id", "inventory_items.id"],
+    filters: { sku: ["ZCABLE-RUPTURE-1M"] },
+  });
+  const ruptureItemIds = new Set(
+    ruptureVariants.flatMap((v: any) => (v.inventory_items ?? []).map((i: any) => i.id))
+  );
+
   const { data: inventoryItems } = await query.graph({
     entity: "inventory_item",
     fields: ["id"],
@@ -694,7 +719,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
   for (const inventoryItem of inventoryItems) {
     const inventoryLevel = {
       location_id: stockLocation.id,
-      stocked_quantity: 1000000,
+      stocked_quantity: ruptureItemIds.has(inventoryItem.id) ? 0 : 1000000,
       inventory_item_id: inventoryItem.id,
     };
     inventoryLevels.push(inventoryLevel);
