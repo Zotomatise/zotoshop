@@ -62,6 +62,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?defini-le-dans-.env}
       COOKIE_SECRET: ${COOKIE_SECRET:?defini-le-dans-.env}
       NODE_ENV: production
+      DISABLE_ADMIN: "true"   # sans ca, medusa cherche un build admin absent et crash au demarrage
     ports:
       - "127.0.0.1:9000:9000"   # Caddy seul y accede
 
