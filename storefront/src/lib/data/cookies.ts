@@ -1,18 +1,16 @@
 import "server-only"
 import { cookies as nextCookies } from "next/headers"
 
-export const getAuthHeaders = async (): Promise<
-  { authorization: string } | {}
-> => {
+export const getAuthHeaders = async (): Promise<Record<string, string>> => {
   try {
     const cookies = await nextCookies()
     const token = cookies.get("_medusa_jwt")?.value
-
-    if (!token) {
-      return {}
-    }
-
-    return { authorization: `Bearer ${token}` }
+    // Simulateur de pannes : le cookie zoto_chaos devient l'en-tête X-Zoto-Chaos
+    const chaos = cookies.get("zoto_chaos")?.value
+    const headers: Record<string, string> = {}
+    if (token) headers.authorization = `Bearer ${token}`
+    if (chaos) headers["x-zoto-chaos"] = chaos
+    return headers
   } catch {
     return {}
   }

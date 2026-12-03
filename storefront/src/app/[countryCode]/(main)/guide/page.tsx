@@ -523,6 +523,29 @@ export default function GuidePage() {
         </div>
       </section>
 
+      <section className="mb-12" data-testid="guide-section-pannes">
+        <h2 className="text-2xl font-semibold mb-2">Simuler une panne</h2>
+        <p className="text-ui-fg-subtle mb-4">
+          En production, une API ralentit ou tombe. Ici, c&apos;est toi qui
+          décides, requête par requête (sans gêner les autres apprenants) :
+          en-tête{" "}
+          <code className="bg-gray-100 px-1 rounded font-mono text-xs">X-Zoto-Chaos</code>{" "}
+          sur l&apos;API, ou cookie{" "}
+          <code className="bg-gray-100 px-1 rounded font-mono text-xs">zoto_chaos</code>{" "}
+          (même valeur) sur la boutique : panier et paiement sont alors perturbés.
+        </p>
+        <ul className="list-disc pl-6 text-ui-fg-subtle space-y-1 text-sm">
+          <li><code className="font-mono text-xs">latency=3000</code> : réponse après 3 s (timeouts, indicateurs de chargement).</li>
+          <li><code className="font-mono text-xs">status=503</code> : service indisponible avec Retry-After (aussi 429, 500, 502, 504).</li>
+          <li><code className="font-mono text-xs">status=500; fail-rate=0.3</code> : 30 % d&apos;erreurs aléatoires (robustesse de ta suite).</li>
+        </ul>
+        <p className="text-ui-fg-subtle mt-4 text-sm">
+          Contrat complet de l&apos;API Store (OpenAPI) :{" "}
+          <a href="https://docs.medusajs.com/api/store" target="_blank" rel="noopener noreferrer"
+             className="underline" data-testid="guide-api-reference">référence Medusa v2</a>.
+        </p>
+      </section>
+
       {/* data-testid reference */}
       <section className="mb-12" data-testid="guide-section-testids">
         <h2 className="text-2xl font-semibold mb-2">
