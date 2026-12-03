@@ -278,6 +278,22 @@ export async function applyPromotions(codes: string[]) {
     .catch(medusaError)
 }
 
+/**
+ * Comme applyPromotions, mais renvoie le message d'erreur de l'API au lieu de
+ * lever une exception (en production, Next masque le message des erreurs
+ * levées dans une Server Action : le client ne verrait jamais la cause).
+ */
+export async function tryApplyPromotions(
+  codes: string[]
+): Promise<{ error: string | null }> {
+  try {
+    await applyPromotions(codes)
+    return { error: null }
+  } catch (e: unknown) {
+    return { error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
 export async function applyGiftCard(code: string) {
   //   const cartId = getCartId()
   //   if (!cartId) return "No cartId cookie found"

@@ -3,7 +3,7 @@
 import { Badge, Heading, Input, Label, Text } from "@medusajs/ui"
 import React from "react"
 
-import { applyPromotions } from "@lib/data/cart"
+import { applyPromotions, tryApplyPromotions } from "@lib/data/cart"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import Trash from "@modules/common/icons/trash"
@@ -31,12 +31,12 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     )
   }
 
-  // Fake promo codes intercepted before API call (QA training)
-  const FAKE_PROMO_CODES: Record<string, { error: boolean; message: string }> = {
-    EXPIRED: { error: true, message: "Ce code promo a expiré." },
-    INVALID: { error: true, message: "Code promo invalide." },
-    FREESHIP: { error: false, message: "Livraison offerte appliquée !" },
-    EMPTY: { error: true, message: "Veuillez saisir un code promo." },
+  // Tous les codes (ZOTO10, ZOTO20, FREESHIP, EXPIRED, INVALID…) sont validés
+  // par l'API Medusa : l'interface affiche ce que le serveur répond.
+  const toFriendlyMessage = (raw: string) => {
+    return /expir|ended|not active|campaign/i.test(raw)
+      ? "Ce code promo a expiré."
+      : "Code promo invalide."
   }
 
   const addPromotionCode = async (formData: FormData) => {
@@ -51,23 +51,14 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     const codeStr = code.toString().toUpperCase().trim()
     const input = document.getElementById("promotion-input") as HTMLInputElement
 
-    // Intercept fake promo codes for QA training
-    const fakeCode = FAKE_PROMO_CODES[codeStr]
-    if (fakeCode) {
-      setErrorMessage(fakeCode.message)
-      if (input) input.value = ""
-      return
-    }
-
     const codes = promotions
       .filter((p) => p.code !== undefined)
       .map((p) => p.code!)
     codes.push(codeStr)
 
-    try {
-      await applyPromotions(codes)
-    } catch (e: any) {
-      setErrorMessage("Code promo invalide.")
+    const { error } = await tryApplyPromotions(codes)
+    if (error) {
+      setErrorMessage(toFriendlyMessage(error))
     }
 
     if (input) {

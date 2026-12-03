@@ -61,7 +61,7 @@ puis migrations Medusa + seed (catalogue 12 produits).
 | Variable | Valeur |
 |---|---|
 | `MEDUSA_BACKEND_URL` | `https://api.zotoshop.zotomatise.com` |
-| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | `pk_67ca30d828fcd266b9f6ac6f89e77240603030d4ed5a3220037d84ea1c34e387` |
+| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | `pk_0ab41d879415264941a92a80aceb00b1b03b93128c7bfaa08f06ae56eda41233` |
 | `NEXT_PUBLIC_BASE_URL` | `https://zotoshop.zotomatise.com` |
 | `NEXT_PUBLIC_DEFAULT_REGION` | `fr` |
 | `ASSISTANT_URL` | `https://assistant.zotoshop.zotomatise.com` |
