@@ -17,7 +17,7 @@ zotoshop/
 
 | Composant | Technologie | Port |
 |-----------|------------|------|
-| Frontend | Next.js 14 (React) | `localhost:8000` |
+| Frontend | Next.js 15 (React 19) | `localhost:8000` |
 | API Backend | Medusa.js v2 (Node.js/TypeScript) | `localhost:9000` |
 | Admin Dashboard | Medusa Admin | `localhost:9000/app` |
 | Base de donnees | PostgreSQL 16 | `localhost:5432` |

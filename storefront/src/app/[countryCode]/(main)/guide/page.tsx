@@ -62,22 +62,22 @@ const promoCodes = [
   {
     code: "EXPIRED",
     result: "\"Ce code promo a expiré.\"",
-    type: "Simulé (intercepté frontend)",
+    type: "Refusé par l'API (campagne terminée)",
   },
   {
     code: "INVALID",
     result: "\"Code promo invalide.\"",
-    type: "Simulé (intercepté frontend)",
+    type: "Refusé par l'API (code inexistant)",
   },
   {
     code: "FREESHIP",
-    result: "\"Livraison offerte appliquée !\"",
-    type: "Simulé (intercepté frontend)",
+    result: "Frais de livraison à 0 €",
+    type: "Valide (API Medusa)",
   },
   {
-    code: "EMPTY",
+    code: "(champ vide)",
     result: "\"Veuillez saisir un code promo.\"",
-    type: "Simulé (intercepté frontend)",
+    type: "Validation du formulaire",
   },
 ]
 
@@ -366,9 +366,9 @@ export default function GuidePage() {
           Codes promo
         </h2>
         <p className="text-ui-fg-subtle mb-4">
-          Utilisables dans le checkout. Certains sont gérés par l&apos;API Medusa,
-          d&apos;autres sont interceptés côté frontend pour simuler différents
-          scénarios.
+          Utilisables dans le checkout. Tous sont validés par l&apos;API Medusa
+          (<code>POST /store/carts/:id/promotions</code>) : tu peux tester le même
+          comportement par l&apos;interface et par l&apos;API.
         </p>
         <div className="overflow-x-auto">
           <table

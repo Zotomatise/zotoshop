@@ -1,3 +1,5 @@
+> ⚠️ **OBSOLÈTE** — ce plan (Vercel + Koyeb + Neon + Upstash) n'est pas celui en production. Déploiement réel : voir [DEPLOY_HYBRID.md](DEPLOY_HYBRID.md) (vitrine Vercel + API sur le VPS derrière Caddy).
+
 # ZotoShop — Guide de Deploiement Gratuit
 
 Stack: **Vercel** (storefront) + **Koyeb** (backend) + **Neon** (PostgreSQL) + **Upstash** (Redis)
@@ -74,7 +76,7 @@ git push -u origin main
 | Variable | Valeur |
 |----------|--------|
 | `MEDUSA_BACKEND_URL` | `https://zotoshop-xxx.koyeb.app` (URL Koyeb) |
-| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | `pk_67ca30d828fcd266b9f6ac6f89e77240603030d4ed5a3220037d84ea1c34e387` |
+| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | `pk_0ab41d879415264941a92a80aceb00b1b03b93128c7bfaa08f06ae56eda41233` |
 | `NEXT_PUBLIC_BASE_URL` | `https://zotoshop.vercel.app` |
 | `NEXT_PUBLIC_DEFAULT_REGION` | `fr` |
 | `REVALIDATE_SECRET` | `zotoshop-revalidate-secret` |
