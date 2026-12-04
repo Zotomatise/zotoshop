@@ -34,14 +34,19 @@ export default async function ProductPreview({
         <Thumbnail
           thumbnail={product.thumbnail}
           images={product.images}
-          size="full"
-          isFeatured={isFeatured}
+          size="square"
+          fit="contain"
+          alt={product.title ?? undefined}
         />
-        <div className="flex txt-compact-medium mt-4 justify-between">
-          <Text className="text-ui-fg-subtle" data-testid="product-title">
+        <div className="flex flex-col gap-y-1 mt-3">
+          <Text
+            className="txt-compact-medium text-ui-fg-base line-clamp-2 min-h-[2.5rem] group-hover:underline"
+            title={product.title ?? undefined}
+            data-testid="product-title"
+          >
             {product.title}
           </Text>
-          <div className="flex items-center gap-x-2">
+          <div className="flex items-baseline gap-x-2 txt-compact-large-plus">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
         </div>
