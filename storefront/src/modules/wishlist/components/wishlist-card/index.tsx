@@ -26,11 +26,15 @@ export default function WishlistCard({
         <Thumbnail
           thumbnail={product.thumbnail}
           images={product.images}
-          size="full"
+          size="square"
+          fit="contain"
+          alt={product.title ?? undefined}
         />
-        <div className="flex txt-compact-medium mt-4 justify-between">
-          <Text className="text-ui-fg-subtle">{product.title}</Text>
-          <div className="flex items-center gap-x-2">
+        <div className="flex flex-col gap-y-1 mt-3">
+          <Text className="txt-compact-medium text-ui-fg-base line-clamp-2 min-h-[2.5rem] group-hover:underline">
+            {product.title}
+          </Text>
+          <div className="flex items-baseline gap-x-2 txt-compact-large-plus">
             {cheapestPrice && (
               <Text
                 className="text-zoto-cyan font-semibold"
