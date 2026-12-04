@@ -49,8 +49,11 @@ export const listProducts = async ({
     ...(await getAuthHeaders()),
   }
 
+  // Catalogue rafraîchi toutes les 5 min : une photo ou un prix modifié côté
+  // API apparaît sans redéployer la vitrine.
   const next = {
     ...(await getCacheOptions("products")),
+    revalidate: 300,
   }
 
   return sdk.client
