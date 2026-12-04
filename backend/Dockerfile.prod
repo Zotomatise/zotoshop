@@ -27,4 +27,4 @@ ENV NODE_ENV=production
 EXPOSE 9000
 
 # Démarrage : migrate → seed → start
-CMD ["sh", "-c", "npx medusa db:migrate && (npx medusa exec ./src/scripts/seed.ts || true) && (npx medusa exec ./src/scripts/ensure-promotions.ts || true) && npx medusa start"]
+CMD ["sh", "-c", "npx medusa db:migrate && (npx medusa exec ./src/scripts/seed.ts || true) && (npx medusa exec ./src/scripts/ensure-promotions.ts || true) && (npx medusa exec ./src/scripts/ensure-product-images.ts || true) && npx medusa start"]

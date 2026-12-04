@@ -18,4 +18,4 @@ RUN npx medusa build
 EXPOSE 9000
 
 # Script de démarrage : migrate → seed → start (séquentiel)
-CMD ["sh", "-c", "npx medusa db:migrate && (npx medusa exec ./src/scripts/seed.ts || true) && (npx medusa exec ./src/scripts/ensure-promotions.ts || true) && npx medusa start"]
+CMD ["sh", "-c", "npx medusa db:migrate && (npx medusa exec ./src/scripts/seed.ts || true) && (npx medusa exec ./src/scripts/ensure-promotions.ts || true) && (npx medusa exec ./src/scripts/ensure-product-images.ts || true) && npx medusa start"]
